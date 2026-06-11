@@ -1,0 +1,7 @@
+flask
+scikit-learn
+nltk
+joblib
+reportlab
+email-validator
+python-dateutil

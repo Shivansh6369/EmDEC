@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+venv/
+.env
+database/forensics.db
+static/uploads/*
+static/reports/*.pdf
+!static/uploads/.gitkeep
+!static/reports/.gitkeep

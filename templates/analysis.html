@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Email Analysis{% endblock %}
+{% block page_title %}Email Analysis{% endblock %}
+
+{% block content %}
+<!-- =========================== Section 1: input ========================== -->
+<div class="glass-card mb-4">
+  <ul class="nav nav-tabs mb-3" role="tablist">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pasteTab" type="button">Paste Email Text</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#uploadTab" type="button">Upload .eml File</button></li>
+  </ul>
+
+  <form id="analyzeForm">
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="pasteTab">
+        <textarea class="form-control" id="emailText" name="email_text"
+          placeholder="Paste raw email content here — full .eml source with headers works best, plain text is fine too..."></textarea>
+      </div>
+      <div class="tab-pane fade" id="uploadTab">
+        <div class="drop-zone" id="dropZone">
+          <div style="font-size: 2rem;">📁</div>
+          <div id="dropZoneText">Drag &amp; drop a .eml file here, or click to browse</div>
+          <input type="file" id="emlFile" name="eml_file" accept=".eml,.txt" hidden>
+        </div>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-neon w-100 mt-3" id="analyzeBtn">Analyze Email</button>
+  </form>
+</div>
+
+<!-- =========================== Section 2: results ======================== -->
+<div id="resultsSection" class="d-none">
+  <div class="row g-4">
+
+    <!-- left column -->
+    <div class="col-5">
+      <div class="glass-card mb-4">
+        <div class="card-title-sm">Classification Result</div>
+        <div class="result-section">
+          <span id="resCategory" class="badge badge-lg badge-safe">safe</span>
+          <div class="mt-3 text-muted">Confidence</div>
+          <div class="big-score" id="resConfidence" style="font-size: 2rem;">0%</div>
+        </div>
+      </div>
+
+      <div class="glass-card mb-4">
+        <div class="card-title-sm">Threat Score</div>
+        <div class="result-section">
+          <div class="d-flex align-items-end justify-content-between">
+            <div class="big-score" id="resScore">0</div>
+            <span id="resLevel" class="badge badge-lg badge-low">Low</span>
+          </div>
+          <div class="threat-bar-track mt-3">
+            <div class="threat-bar" id="resScoreBar" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-title-sm">AI Explanation</div>
+        <div class="result-section">
+          <div class="text-muted mb-1">Suspicious keywords</div>
+          <div id="resKeywords" class="mb-3"></div>
+          <div class="text-muted mb-1">Reason</div>
+          <p id="resReason" class="mb-3"></p>
+          <div class="text-muted mb-1">Flagged sentences</div>
+          <ul id="resSentences" class="small"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- right column -->
+    <div class="col-7">
+      <div class="glass-card mb-4">
+        <div class="card-title-sm">Email Highlights</div>
+        <div class="email-highlight-box" id="resHighlighted"></div>
+      </div>
+
+      <div class="glass-card mb-4">
+        <div class="card-title-sm">Header Analysis</div>
+        <table class="dark-table" id="resHeaderTable">
+          <tbody>
+            <tr><th style="width: 130px;">From</th><td data-header="From">—</td></tr>
+            <tr><th>To</th><td data-header="To">—</td></tr>
+            <tr><th>Subject</th><td data-header="Subject">—</td></tr>
+            <tr><th>Reply-To</th><td data-header="Reply-To">—</td></tr>
+            <tr><th>Date</th><td data-header="Date">—</td></tr>
+            <tr><th>Message-ID</th><td data-header="Message-ID">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="glass-card mb-4">
+        <div class="card-title-sm">Spoofing Detection</div>
+        <div class="row">
+          <div class="col-4">
+            <div class="text-muted small">SPF</div>
+            <span class="badge badge-low" id="resSpf">none</span>
+          </div>
+          <div class="col-4">
+            <div class="text-muted small">DKIM</div>
+            <span class="badge badge-low" id="resDkim">none</span>
+          </div>
+          <div class="col-4">
+            <div class="text-muted small">Sender mismatch</div>
+            <span class="badge badge-low" id="resMismatch">No</span>
+          </div>
+        </div>
+        <hr style="border-color: rgba(0,212,255,0.15);">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="text-muted">Overall spoofing risk</span>
+          <span class="badge badge-lg badge-low" id="resSpoofRisk">Low Risk</span>
+        </div>
+        <ul class="small mt-2 mb-0 text-muted" id="resSpoofFlags"></ul>
+      </div>
+
+      <div class="glass-card mb-4">
+        <div class="card-title-sm">Digital Evidence</div>
+        <div class="mb-2"><span class="text-muted small">SHA-256</span><br><span class="hash-text" id="resSha256"></span></div>
+        <div class="mb-2"><span class="text-muted small">MD5</span><br><span class="hash-text" id="resMd5"></span></div>
+        <div class="row">
+          <div class="col-7"><span class="text-muted small">Acquired</span><br><span id="resTimestamp"></span></div>
+          <div class="col-5"><span class="text-muted small">Size</span><br><span id="resByteSize"></span> bytes</div>
+        </div>
+      </div>
+
+      <button class="btn btn-neon w-100" id="generatePdfBtn">Generate PDF Report</button>
+      <div id="pdfResult" class="text-center mt-3"></div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

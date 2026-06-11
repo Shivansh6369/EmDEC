@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Row 1: stat cards -->
+<div class="row g-4 mb-4">
+  <div class="col-3">
+    <div class="glass-card stat-card">
+      <div class="stat-icon">📨</div>
+      <div class="stat-number">{{ total_emails }}</div>
+      <div class="stat-label">Total Emails Analyzed</div>
+    </div>
+  </div>
+  <div class="col-3">
+    <div class="glass-card stat-card" style="border-top-color: var(--warning);">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-number" style="color: var(--warning);">{{ total_threats }}</div>
+      <div class="stat-label">Total Threats Detected</div>
+    </div>
+  </div>
+  <div class="col-3">
+    <div class="glass-card stat-card" style="border-top-color: var(--danger);">
+      <div class="stat-icon">🚨</div>
+      <div class="stat-number" style="color: var(--danger);">{{ high_risk }}</div>
+      <div class="stat-label">High-Risk Emails</div>
+    </div>
+  </div>
+  <div class="col-3">
+    <div class="glass-card stat-card">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-number">{{ avg_score }}</div>
+      <div class="stat-label">Avg Threat Score</div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 2: charts -->
+<div class="row g-4 mb-4">
+  <div class="col-7">
+    <div class="glass-card">
+      <div class="card-title-sm">Daily Threat Detection Trend</div>
+      <div class="chart-container"><canvas id="trendChart"></canvas></div>
+    </div>
+  </div>
+  <div class="col-5">
+    <div class="glass-card">
+      <div class="card-title-sm">Threat Distribution by Category</div>
+      <div class="chart-container"><canvas id="categoryChart"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 3: recent alerts -->
+<div class="glass-card">
+  <div class="card-title-sm">Recent Alerts</div>
+  <table class="dark-table">
+    <thead>
+      <tr>
+        <th>#</th><th>Timestamp</th><th>Subject</th><th>Category</th>
+        <th>Threat Score</th><th>Level</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in recent %}
+      <tr>
+        <td>{{ row.id }}</td>
+        <td>{{ row.timestamp }}</td>
+        <td>{{ (row.email_subject or '(no subject)')[:48] }}{% if row.email_subject and row.email_subject|length > 48 %}…{% endif %}</td>
+        <td><span class="badge badge-{{ row.category }}">{{ row.category }}</span></td>
+        <td>
+          <span class="mini-bar-track"><span class="mini-bar" style="width: {{ row.threat_score }}%"></span></span>
+          <small class="ms-1">{{ row.threat_score }}</small>
+        </td>
+        <td><span class="badge badge-{{ row.threat_level|lower }}">{{ row.threat_level }}</span></td>
+        <td><a class="btn btn-sm btn-outline-neon" href="/history">View</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="text-center text-muted py-4">No analyses yet — run one from the Email Analysis page.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const trendData = {
+    labels: {{ trend_labels | tojson }},
+    counts: {{ trend_counts | tojson }}
+  };
+  const categoryData = {{ category_dist | tojson }};
+  initDashboardCharts(trendData, categoryData);
+</script>
+{% endblock %}

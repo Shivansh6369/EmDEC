@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Investigation History{% endblock %}
+{% block page_title %}Investigation History{% endblock %}
+
+{% block content %}
+<!-- filter bar -->
+<div class="glass-card mb-4">
+  <div class="row g-3 align-items-end">
+    <div class="col-3">
+      <label class="form-label text-muted small">Category</label>
+      <select class="form-select" id="filterCategory" onchange="filterHistory()">
+        <option value="">All categories</option>
+        <option value="safe">Safe</option>
+        <option value="phishing">Phishing</option>
+        <option value="threatening">Threatening</option>
+        <option value="blackmail">Blackmail</option>
+        <option value="harassment">Harassment</option>
+      </select>
+    </div>
+    <div class="col-3">
+      <label class="form-label text-muted small">Threat level</label>
+      <select class="form-select" id="filterLevel" onchange="filterHistory()">
+        <option value="">All levels</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+    </div>
+    <div class="col-2">
+      <label class="form-label text-muted small">From date</label>
+      <input type="date" class="form-control" id="filterFrom" onchange="filterHistory()">
+    </div>
+    <div class="col-2">
+      <label class="form-label text-muted small">To date</label>
+      <input type="date" class="form-control" id="filterTo" onchange="filterHistory()">
+    </div>
+    <div class="col-2">
+      <button class="btn btn-outline-neon w-100" onclick="resetFilters()">Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- history table -->
+<div class="glass-card">
+  <table class="dark-table" id="historyTable">
+    <thead>
+      <tr>
+        <th>ID</th><th>Timestamp</th><th>From</th><th>Subject</th><th>Category</th>
+        <th>Score</th><th>Level</th><th>Spoofing Risk</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in analyses %}
+      <tr data-category="{{ row.category }}" data-level="{{ row.threat_level }}" data-date="{{ row.timestamp[:10] }}">
+        <td>{{ row.id }}</td>
+        <td>{{ row.timestamp }}</td>
+        <td>{{ (row.email_sender or '—')[:30] }}</td>
+        <td>{{ (row.email_subject or '(no subject)')[:40] }}{% if row.email_subject and row.email_subject|length > 40 %}…{% endif %}</td>
+        <td><span class="badge badge-{{ row.category }}">{{ row.category }}</span></td>
+        <td>
+          <span class="mini-bar-track"><span class="mini-bar" style="width: {{ row.threat_score }}%"></span></span>
+          <small class="ms-1">{{ row.threat_score }}</small>
+        </td>
+        <td><span class="badge badge-{{ row.threat_level|lower }}">{{ row.threat_level }}</span></td>
+        <td>{{ row.spoofing_risk or '—' }}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-neon" onclick="viewDetails({{ row.id }})">View Details</button>
+          <button class="btn btn-sm btn-outline-neon" onclick="generatePdfFromHistory({{ row.id }}, this)">Generate PDF</button>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="9" class="text-center text-muted py-4">No investigations recorded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- detail modal -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="detailModalTitle">Analysis Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="detailModalBody">
+        <div class="text-center py-4"><div class="spinner-border" style="color: var(--neon-blue);"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
