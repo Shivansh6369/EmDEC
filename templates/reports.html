@@ -14,7 +14,7 @@
       </div>
       <div class="card-subject mb-2" title="{{ r.email_subject }}">{{ r.email_subject or '(no subject)' }}</div>
       <div class="mb-3">
-        <span class="badge badge-{{ r.category }}">{{ r.category }}</span>
+        <span class="badge badge-{{ r.category }}">{{ r.category | capitalize }}</span>
       </div>
       <div class="text-muted small mb-3">{{ r.timestamp }}</div>
       <a class="btn btn-outline-neon mt-auto" href="/download_report/{{ r.id }}">⬇ Download PDF</a>

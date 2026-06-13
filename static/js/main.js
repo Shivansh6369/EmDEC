@@ -59,7 +59,7 @@ function initDashboardCharts(trendData, categoryData) {
   // doughnut chart: category distribution
   const catCanvas = document.getElementById('categoryChart');
   if (catCanvas) {
-    const labels = Object.keys(categoryData);
+    const labels = Object.keys(categoryData).map(l => l.charAt(0).toUpperCase() + l.slice(1));
     const values = labels.map(l => categoryData[l]);
     const colors = labels.map(l => CHART_COLORS[l] || '#00d4ff');
     new Chart(catCanvas, {
@@ -68,7 +68,7 @@ function initDashboardCharts(trendData, categoryData) {
         labels: labels,
         datasets: [{
           data: values,
-          backgroundColor: colors.map(c => c + '40'),
+          backgroundColor: colors,
           borderColor: colors,
           borderWidth: 2,
           hoverOffset: 8
@@ -160,7 +160,7 @@ function populateResults(data) {
   const sp = data.spoofing, ev = data.evidence, h = data.headers;
 
   // classification
-  setBadge(document.getElementById('resCategory'), c.category, 'badge-', c.category);
+  setBadge(document.getElementById('resCategory'), c.category.charAt(0).toUpperCase() + c.category.slice(1), 'badge-', c.category);
   document.getElementById('resConfidence').textContent = c.confidence.toFixed(1) + '%';
 
   // threat score
@@ -300,7 +300,7 @@ async function viewDetails(id) {
         <tr><th style="width:160px;">Timestamp</th><td>${esc(d.timestamp)}</td></tr>
         <tr><th>From</th><td>${esc(d.email_sender)}</td></tr>
         <tr><th>Subject</th><td>${esc(d.email_subject)}</td></tr>
-        <tr><th>Category</th><td><span class="badge badge-${d.category}">${esc(d.category)}</span></td></tr>
+        <tr><th>Category</th><td><span class="badge badge-${d.category}">${esc(d.category.charAt(0).toUpperCase() + d.category.slice(1))}</span></td></tr>
         <tr><th>Confidence</th><td>${d.confidence}%</td></tr>
         <tr><th>Threat Score</th><td>${d.threat_score} / 100 — <span class="badge badge-${(d.threat_level || '').toLowerCase()}">${esc(d.threat_level)}</span></td></tr>
         <tr><th>Spoofing Risk</th><td>${esc(d.spoofing_risk)}</td></tr>

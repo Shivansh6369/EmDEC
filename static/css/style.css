@@ -4,7 +4,7 @@
 :root {
   --bg-primary: #0a0e1a;
   --bg-secondary: #0f1629;
-  --bg-card: rgba(15, 22, 41, 0.8);
+  --bg-card: #111827;
   --neon-blue: #00d4ff;
   --neon-glow: rgba(0, 212, 255, 0.15);
   --text-primary: #e0e6f0;
@@ -18,7 +18,7 @@
 [data-theme="light"] {
   --bg-primary: #f8fafc;
   --bg-secondary: #ffffff;
-  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card: #ffffff;
   --neon-blue: #0066cc;
   --neon-glow: rgba(0, 102, 204, 0.15);
   --text-primary: #1e293b;
@@ -145,12 +145,12 @@ a { color: var(--neon-blue); }
 }
 
 /* ---------------------------------------------------------------- cards */
-.glass-card {
+.glass-card, .matte-card {
   background: var(--bg-card);
   border: 1px solid rgba(0, 212, 255, 0.15);
   border-radius: 12px;
-  backdrop-filter: blur(10px);
   padding: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
 .stat-card {

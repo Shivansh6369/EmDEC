@@ -67,7 +67,7 @@
         <td>{{ row.id }}</td>
         <td>{{ row.timestamp }}</td>
         <td>{{ (row.email_subject or '(no subject)')[:48] }}{% if row.email_subject and row.email_subject|length > 48 %}…{% endif %}</td>
-        <td><span class="badge badge-{{ row.category }}">{{ row.category }}</span></td>
+        <td><span class="badge badge-{{ row.category }}">{{ row.category | capitalize }}</span></td>
         <td>
           <span class="mini-bar-track"><span class="mini-bar" style="width: {{ row.threat_score }}%"></span></span>
           <small class="ms-1">{{ row.threat_score }}</small>
