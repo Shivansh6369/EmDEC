@@ -6,6 +6,8 @@ from config import MODEL_PATH, VECTORIZER_PATH
 
 # Loaded once at import time so every request reuses the same objects
 _model = joblib.load(MODEL_PATH)
+if not hasattr(_model, 'multi_class'):
+    _model.multi_class = 'auto'
 _vectorizer = joblib.load(VECTORIZER_PATH)
 
 
