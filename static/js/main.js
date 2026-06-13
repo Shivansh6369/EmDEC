@@ -59,9 +59,10 @@ function initDashboardCharts(trendData, categoryData) {
   // doughnut chart: category distribution
   const catCanvas = document.getElementById('categoryChart');
   if (catCanvas) {
-    const labels = Object.keys(categoryData).map(l => l.charAt(0).toUpperCase() + l.slice(1));
-    const values = labels.map(l => categoryData[l]);
-    const colors = labels.map(l => CHART_COLORS[l] || '#00d4ff');
+    const rawKeys = Object.keys(categoryData);
+    const labels = rawKeys.map(l => l.charAt(0).toUpperCase() + l.slice(1));
+    const values = rawKeys.map(l => categoryData[l]);
+    const colors = rawKeys.map(l => CHART_COLORS[l] || '#00d4ff');
     new Chart(catCanvas, {
       type: 'doughnut',
       data: {
