@@ -35,7 +35,12 @@
   <main class="main-content">
     <div class="page-header">
       <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
-      <span id="clock"></span>
+      <div class="d-flex align-items-center gap-3">
+        <button id="themeToggle" class="btn btn-sm btn-outline-neon d-flex align-items-center justify-content-center" style="border-radius: 50%; width: 32px; height: 32px; padding: 0;" title="Toggle Light/Dark Mode">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <span id="clock"></span>
+      </div>
     </div>
 
     {% block content %}{% endblock %}

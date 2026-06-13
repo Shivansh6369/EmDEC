@@ -341,3 +341,37 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 1000);
+
+/* ----------------------------------------------------------------- 7. theme toggle */
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const htmlEl = document.documentElement;
+
+const savedTheme = localStorage.getItem('theme') || 'dark';
+htmlEl.setAttribute('data-theme', savedTheme);
+updateThemeIcon(savedTheme);
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const currentTheme = htmlEl.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    htmlEl.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateThemeIcon(newTheme);
+    
+    // Update chart colors if they are loaded
+    if (typeof Chart !== 'undefined' && Chart.instances) {
+      Chart.defaults.color = newTheme === 'light' ? '#1e293b' : '#e0e6f0';
+      Chart.defaults.borderColor = newTheme === 'light' ? 'rgba(0, 102, 204, 0.2)' : 'rgba(0, 212, 255, 0.2)';
+      Object.values(Chart.instances).forEach(chart => {
+        chart.update();
+      });
+    }
+  });
+}
+
+function updateThemeIcon(theme) {
+  if (themeIcon) {
+    themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+  }
+}

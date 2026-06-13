@@ -15,6 +15,40 @@
   --sidebar-width: 260px;
 }
 
+[data-theme="light"] {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --neon-blue: #0066cc;
+  --neon-glow: rgba(0, 102, 204, 0.15);
+  --text-primary: #1e293b;
+  --text-muted: #64748b;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --success: #16a34a;
+}
+
+[data-theme="light"] .form-control,
+[data-theme="light"] .form-select,
+[data-theme="light"] textarea {
+  background: #ffffff !important;
+  border-color: rgba(0, 102, 204, 0.3) !important;
+}
+
+[data-theme="light"] .email-highlight-box {
+  background: #f1f5f9;
+}
+
+[data-theme="light"] .btn-close {
+  filter: none;
+}
+
+[data-theme="light"] .threat-bar-track,
+[data-theme="light"] .mini-bar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+
 /* ---------------------------------------------------------------- base */
 body {
   background: var(--bg-primary);
